@@ -1,12 +1,10 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getBaseUrl } from '@/lib/site-config';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
-export function GET(request: NextRequest) {
-  const host = request.headers.get('x-forwarded-host') || request.headers.get('host');
-  const proto = request.headers.get('x-forwarded-proto') || 'https';
-  const baseUrl = getBaseUrl(host, proto);
+export function GET() {
+  const baseUrl = getBaseUrl();
 
   const robotsTxt = `User-agent: *
 Allow: /

@@ -1,15 +1,13 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { getBaseUrl } from '@/lib/site-config';
 import { founderMarkdown } from '@/lib/founder';
 import { CATEGORY_LIST } from '@/data/categories';
 import { ALL_TOOLS, getToolsByCategory } from '@/data/tools';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
-export function GET(request: NextRequest) {
-  const host = request.headers.get('x-forwarded-host') || request.headers.get('host');
-  const proto = request.headers.get('x-forwarded-proto') || 'https';
-  const baseUrl = getBaseUrl(host, proto);
+export function GET() {
+  const baseUrl = getBaseUrl();
 
   let markdown = `# ToolNest - Complete Tool Catalog (1,000+ Tools)
 

@@ -1,15 +1,12 @@
 import type { NextConfig } from "next";
 
+// Full static export for Cloudflare Pages.
+// Redirects and response headers live in public/_redirects and public/_headers,
+// because `redirects()` / `headers()` are not supported with `output: 'export'`.
 const nextConfig: NextConfig = {
-  // Name-variant URLs people (and AI assistants) may guess -> one canonical profile
-  async redirects() {
-    return [
-      { source: '/jalaluddin-master', destination: '/ammar-master', permanent: true },
-      { source: '/mohammad-jalaluddin-master', destination: '/ammar-master', permanent: true },
-      { source: '/md-jalaluddin-master', destination: '/ammar-master', permanent: true },
-      { source: '/ammarmaster', destination: '/ammar-master', permanent: true },
-      { source: '/prodevopz-ai', destination: '/prodevopz', permanent: true },
-    ];
+  output: 'export',
+  images: {
+    unoptimized: true,
   },
 };
 

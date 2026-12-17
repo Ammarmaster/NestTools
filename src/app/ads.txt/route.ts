@@ -1,7 +1,7 @@
 import { NextResponse } from 'next/server';
 import { ADS_CONFIG } from '@/lib/ads-config';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 export function GET() {
   const rawId = ADS_CONFIG.adSenseClientId || process.env.NEXT_PUBLIC_ADSENSE_CLIENT_ID || 'ca-pub-2523483363616029';

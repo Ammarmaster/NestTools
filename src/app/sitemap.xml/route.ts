@@ -1,9 +1,9 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { NextResponse } from 'next/server';
 import { ALL_TOOLS } from '@/data/tools';
 import { CATEGORY_LIST } from '@/data/categories';
 import { getBaseUrl } from '@/lib/site-config';
 
-export const dynamic = 'force-dynamic';
+export const dynamic = 'force-static';
 
 function escapeXml(unsafe: string): string {
   return unsafe
@@ -14,10 +14,8 @@ function escapeXml(unsafe: string): string {
     .replace(/'/g, '&apos;');
 }
 
-export async function GET(request: NextRequest) {
-  const host = request.headers.get('x-forwarded-host') || request.headers.get('host');
-  const proto = request.headers.get('x-forwarded-proto') || 'https';
-  const baseUrl = getBaseUrl(host, proto);
+export async function GET() {
+  const baseUrl = getBaseUrl();
 
   // W3C date format (YYYY-MM-DD) standard for Google Search Console
   const currentDate = new Date().toISOString().split('T')[0];

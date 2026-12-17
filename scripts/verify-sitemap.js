@@ -1,6 +1,6 @@
 const fs = require('fs');
 
-const content = fs.readFileSync('public/sitemap.xml', 'utf8').trim();
+const content = fs.readFileSync('out/sitemap.xml', 'utf8').trim();
 
 if (!content.startsWith('<?xml version="1.0" encoding="UTF-8"?>')) {
   console.error('Error: Missing XML declaration');

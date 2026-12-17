@@ -1,0 +1,7 @@
+# Cloudflare Pages redirects (moved from next.config.ts redirects()).
+# Next.js `permanent: true` = HTTP 308, kept identical here.
+/jalaluddin-master            /ammar-master  308
+/mohammad-jalaluddin-master   /ammar-master  308
+/md-jalaluddin-master         /ammar-master  308
+/ammarmaster                  /ammar-master  308
+/prodevopz-ai                 /prodevopz     308

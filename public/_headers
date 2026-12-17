@@ -1,0 +1,29 @@
+# Cloudflare Pages response headers (moved from the former route handlers).
+
+/robots.txt
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+
+/ads.txt
+  Cache-Control: public, max-age=3600, s-maxage=86400
+
+/sitemap.xml
+  X-Content-Type-Options: nosniff
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+
+/llms.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+
+/llms-full.txt
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+
+/.well-known/ai-catalog.json
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=3600, s-maxage=86400, stale-while-revalidate=86400
+
+/7c9b3e18a4d24f0a91e528b73c6d81f4.txt
+  Cache-Control: public, max-age=86400
+
+/toolnest2026indexnowkeyjobsio.txt
+  Cache-Control: public, max-age=86400
